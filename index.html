@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIDWAN — Photographer &amp; Visual Designer</title>
+
+  <!-- Import Google Fonts: Archivo (Utama) & IBM Plex Mono (Tag & Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Menghubungkan ke file CSS (akan kita isi di Tahap 4) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       1. HEADER & NAVIGASI MINIMALIS (Ala egstad.com)
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Nama / Brand di pojok kiri atas -->
+      <a href="#" class="brand-logo">RIDWAN</a>
+
+      <!-- Menu navigasi ringkas di pojok kanan atas -->
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="mailto:hello@ridwan.studio" class="nav-link">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. KONTEN UTAMA
+       ========================================================= -->
+  <main>
+    <!-- Bagian Intro & Bar Filter Kategori -->
+    <section class="intro-section">
+      <div class="container">
+        <p class="intro-bio">
+          Photographer &amp; Visual Designer — Exploring visual storytelling,
+          documentary photography, and expressive typographic systems.
+        </p>
+
+        <!-- Tombol Filter Kategori (#Tag) -->
+        <div class="filter-bar" role="group" aria-label="Filter kategori karya">
+          <button type="button" class="filter-btn active" data-filter="all">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="photography">
+            #Photography
+          </button>
+          <button type="button" class="filter-btn" data-filter="typography">
+            #Typography
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Galeri / Grid Karya -->
+    <section class="projects-section" id="work" aria-label="Daftar Karya">
+      <div class="container">
+        <div class="project-grid" id="projectGrid">
+
+          <!-- KARYA 1: Photography -->
+            <article
+        class="project-card"
+        data-category="photography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Photography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Photography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+            <!-- KARYA 2: Typography -->
+         <article
+        class="project-card"
+        data-category="typography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Typography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Typography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+ <article
+        class="project-card"
+        data-category="typography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Typography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Typography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+         <article
+        class="project-card"
+        data-category="photography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Photography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Photography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+         <article
+        class="project-card"
+        data-category="photography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Photography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Photography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+         <article
+        class="project-card"
+        data-category="typography"
+        data-title="Judul Karya Kamu"
+        data-tag="#Typography"
+        data-year="2026"
+        data-tools="Sony A7III / Lightroom"
+        data-description="Cerita singkat atau konsep di balik pembuatan karya ini."
+        >
+        <div class="project-thumb">
+            <img
+            src="assets/image-1.jpg"
+            alt="Judul Karya Kamu"
+            loading="lazy"
+            />
+        </div>
+        <div class="project-meta">
+            <h2 class="project-title">Judul Karya Kamu</h2>
+            <div class="project-info">
+            <span class="project-tag">#Typography</span>
+            <span class="project-year">2026</span>
+            </div>
+        </div>
+        </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian About Ringkas -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-label">
+          <span>ABOUT</span>
+        </div>
+        <div class="about-content">
+          <p>
+            Ridwan adalah seorang Photographer dan Visual Designer yang berfokus
+            pada pendekatan visual bersih, komposisi editorial, serta eksplorasi
+            tipografi yang fungsional. Terbuka untuk kolaborasi proyek komersial,
+            editorial, maupun pameran kreatif.
+          </p>
+          <ul class="capabilities-list">
+            <li>Editorial &amp; Documentary Photography</li>
+            <li>Visual Identity &amp; Art Direction</li>
+            <li>Custom Typography &amp; Print Layout</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       3. FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="copyright">&copy; 2026 RIDWAN</span>
+      <div class="social-links">
+        <a href="https://instagram.com" target="@ar.ridwan17" rel="noopener noreferrer">Instagram</a>
+        <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="mailto:hello@koengahhmaed@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       4. MODAL POP-UP DETAIL KARYA (Akan diaktifkan di Tahap 5)
+       ========================================================= -->
+  <div class="modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail karya">
+        Close [ESC]
+      </button>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <div class="modal-meta-top">
+            <span id="modalTag" class="project-tag"></span>
+            <span id="modalYear" class="project-year"></span>
+          </div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalDescription" class="modal-description"></p>
+          <p class="modal-tools">
+            <strong>Tools:</strong> <span id="modalTools"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menghubungkan ke file JavaScript (akan kita isi di Tahap 5) -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,41 +1,28 @@
 /* ==========================================================================
-PORTFOLIO RIDWAN — DESIGN SYSTEM & STYLESHEET
-Referensi Gaya : Editorial Minimalist (egstad.com)
-Palet Warna    : Sage Background (#DDEDE4) | Forest Text (#0E4325) | Accent (#529870)
-Tipografi      : Archivo (Utama) & IBM Plex Mono (Tag / Metadata)
+PORTFOLIO RIDWAN — EDITORIAL DESIGN SYSTEM
+Palet: Sage (#DDEDE4) | Forest (#0E4325) | Accent (#529870)
+Tipografi: Archivo & IBM Plex Mono
 ========================================================================== */
 
 /* --------------------------------------------------------------------------
 
-DESIGN TOKENS (CSS VARIABLES)
+CSS VARIABLES & RESET
 -------------------------------------------------------------------------- */
 :root {
-/* Warna Utama */
 --bg-primary: #DDEDE4;
---bg-surface: #CFE3D8;
+--bg-surface: #D0E5D9;
 --text-primary: #0E4325;
---text-muted: rgba(14, 67, 37, 0.72);
+--text-muted: #2B6243;
 --accent-color: #529870;
-
-/* Garis & Border */
 --border-subtle: rgba(82, 152, 112, 0.35);
---border-strong: #529870;
+--border-strong: rgba(14, 67, 37, 0.25);
 
-/* Keluarga Font */
---font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+--font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
 --font-mono: 'IBM Plex Mono', monospace;
 
-/* Ukuran Layout & Spasi */
---container-width: 1360px;
---gutter: clamp(1.25rem, 4vw, 3rem);
-
-/* Kurva Animasi */
 --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --------------------------------------------------------------------------
-2. RESET & PENGATURAN DASAR
--------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -46,20 +33,19 @@ padding: 0;
 
 html {
 scroll-behavior: smooth;
-font-size: 16px;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
 }
 
 body {
 background-color: var(--bg-primary);
 color: var(--text-primary);
 font-family: var(--font-sans);
-line-height: 1.5;
--webkit-font-smoothing: antialiased;
--moz-osx-font-smoothing: grayscale;
+line-height: 1.55;
 overflow-x: hidden;
+-webkit-background-composite: var(--text-primary);
 }
 
-/* Warna blok teks saat diseleksi kursor */
 ::selection {
 background-color: var(--text-primary);
 color: var(--bg-primary);
@@ -68,7 +54,6 @@ color: var(--bg-primary);
 img {
 display: block;
 max-width: 100%;
-height: auto;
 }
 
 a {
@@ -84,21 +69,63 @@ border: none;
 cursor: pointer;
 }
 
-/* Container utama agar lebar konten sejajar rapi */
-.container {
-width: 100%;
-max-width: var(--container-width);
-margin-inline: auto;
-padding-inline: var(--gutter);
+ul {
+list-style: none;
 }
 
 /* --------------------------------------------------------------------------
-3. HEADER & NAVIGASI MINIMALIS
+2. LAYOUT CONTAINER
+-------------------------------------------------------------------------- */
+.container {
+width: 100%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+/* --------------------------------------------------------------------------
+3. 35MM ANALOG FILM GRAIN & CUSTOM VIEWFINDER CURSOR
+-------------------------------------------------------------------------- */
+.film-grain {
+position: fixed;
+inset: 0;
+z-index: 999;
+pointer-events: none;
+opacity: 0.032;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.custom-cursor {
+position: fixed;
+top: 0;
+left: 0;
+z-index: 120;
+pointer-events: none;
+padding: 0.35rem 0.65rem;
+border-radius: 999px;
+background-color: var(--text-primary);
+color: var(--bg-primary);
+font-family: var(--font-mono);
+font-size: 0.72rem;
+font-weight: 500;
+letter-spacing: 0.04em;
+white-space: nowrap;
+opacity: 0;
+will-change: transform, opacity;
+transition: opacity 0.22s ease;
+}
+
+.custom-cursor.is-active {
+opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+4. HEADER & STICKY NAVIGATION + SCROLL PROGRESS BAR
 -------------------------------------------------------------------------- */
 .site-header {
 position: sticky;
 top: 0;
-z-index: 40;
+z-index: 50;
 background-color: rgba(221, 237, 228, 0.88);
 backdrop-filter: blur(10px);
 -webkit-backdrop-filter: blur(10px);
@@ -109,70 +136,81 @@ border-bottom: 1px solid var(--border-subtle);
 display: flex;
 align-items: center;
 justify-content: space-between;
-height: 4.5rem;
+height: 70px;
 }
 
 .brand-logo {
-font-family: var(--font-sans);
-font-size: 1.125rem;
+font-size: 1.05rem;
 font-weight: 700;
-letter-spacing: -0.02em;
+letter-spacing: 0.06em;
 text-transform: uppercase;
-transition: opacity 0.25s ease;
-}
-
-.brand-logo:hover {
-opacity: 0.7;
 }
 
 .main-nav {
 display: flex;
 align-items: center;
-gap: clamp(1.25rem, 3vw, 2.25rem);
+gap: clamp(1.1rem, 2.5vw, 2rem);
 }
 
 .nav-link {
-position: relative;
-font-family: var(--font-sans);
-font-size: 0.95rem;
-font-weight: 500;
-padding-block: 0.25rem;
+font-family: var(--font-mono);
+font-size: 0.84rem;
+color: var(--text-muted);
+transition: color 0.2s ease;
 }
 
-/* Garis bawah animasi saat link navigasi di-hover */
-.nav-link::after {
-content: '';
+.nav-link:hover {
+color: var(--text-primary);
+text-decoration: underline;
+text-underline-offset: 4px;
+}
+
+.scroll-progress {
 position: absolute;
+bottom: -1px;
 left: 0;
-bottom: 0;
 width: 100%;
-height: 1.5px;
+height: 2px;
 background-color: var(--accent-color);
 transform: scaleX(0);
-transform-origin: right;
-transition: transform 0.3s var(--ease-editorial);
-}
-
-.nav-link:hover::after {
-transform: scaleX(1);
-transform-origin: left;
+transform-origin: left center;
+will-change: transform;
 }
 
 /* --------------------------------------------------------------------------
-4. INTRO BIO & FILTER BAR (#TAG)
+5. INTRO SECTION, MASKED TEXT REVEAL & FILTER BAR
 -------------------------------------------------------------------------- */
 .intro-section {
-padding-top: clamp(3.5rem, 8vw, 6rem);
-padding-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
 .intro-bio {
-max-width: 44rem;
-font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+font-size: clamp(1.35rem, 2.8vw, 2.15rem);
 font-weight: 500;
 line-height: 1.32;
 letter-spacing: -0.02em;
-color: var(--text-primary);
+max-width: 44ch;
+margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.reveal-mask {
+display: inline-block;
+overflow: hidden;
+vertical-align: bottom;
+}
+
+.reveal-mask-inner {
+display: inline-block;
+transform: translateY(115%);
+opacity: 0;
+transition:
+transform 0.75s var(--ease-editorial),
+opacity 0.6s ease;
+}
+
+.reveal-mask-inner.is-revealed {
+transform: translateY(0);
+opacity: 1;
 }
 
 .filter-bar {
@@ -180,63 +218,64 @@ display: flex;
 flex-wrap: wrap;
 align-items: center;
 gap: 0.65rem;
-margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 .filter-btn {
 font-family: var(--font-mono);
-font-size: 0.85rem;
-font-weight: 500;
-padding: 0.5rem 1rem;
-border-radius: 6px;
-border: 1px solid var(--border-strong);
-color: var(--text-primary);
+font-size: 0.84rem;
+padding: 0.45rem 0.95rem;
+border-radius: 999px;
+border: 1px solid var(--border-subtle);
+color: var(--text-muted);
 background-color: transparent;
+will-change: transform;
 transition:
 background-color 0.25s ease,
 color 0.25s ease,
 border-color 0.25s ease,
-transform 0.2s ease;
+transform 0.35s var(--ease-editorial);
+}
+
+.filter-btn.is-magnetizing {
+transition:
+background-color 0.25s ease,
+color 0.25s ease,
+border-color 0.25s ease,
+transform 0.08s linear;
 }
 
 .filter-btn:hover {
-background-color: rgba(82, 152, 112, 0.18);
-border-color: var(--text-primary);
+border-color: var(--accent-color);
+color: var(--text-primary);
 }
 
-.filter-btn:active {
-transform: translateY(1px);
-}
-
-/* Tombol filter yang sedang aktif */
 .filter-btn.active {
 background-color: var(--text-primary);
-color: var(--bg-primary);
 border-color: var(--text-primary);
+color: var(--bg-primary);
 }
 
 /* --------------------------------------------------------------------------
-5. PROJECT GRID & KARTU KARYA
+6. PROJECT GRID & CARDS
 -------------------------------------------------------------------------- */
 .projects-section {
-padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 .project-grid {
 display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-column-gap: clamp(1.5rem, 3vw, 2.75rem);
-row-gap: clamp(2.5rem, 5vw, 4rem);
+grid-template-columns: repeat(2, 1fr);
+gap: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .project-card {
 display: flex;
 flex-direction: column;
+gap: 0.85rem;
 cursor: pointer;
-animation: cardReveal 0.45s var(--ease-editorial) both;
+animation: cardReveal 0.55s var(--ease-editorial) both;
 }
 
-/* Class pembantu untuk menyembunyikan kartu saat difilter di JS */
 .project-card.is-hidden {
 display: none;
 }
@@ -244,7 +283,7 @@ display: none;
 @keyframes cardReveal {
 from {
 opacity: 0;
-transform: translateY(14px);
+transform: translateY(16px);
 }
 to {
 opacity: 1;
@@ -257,10 +296,9 @@ position: relative;
 width: 100%;
 aspect-ratio: 4 / 3;
 overflow: hidden;
-border-radius: 6px;
+border-radius: 8px;
 background-color: var(--bg-surface);
 border: 1px solid var(--border-subtle);
-transition: border-color 0.35s var(--ease-editorial);
 }
 
 .project-thumb img {
@@ -268,11 +306,6 @@ width: 100%;
 height: 100%;
 object-fit: cover;
 transition: transform 0.65s var(--ease-editorial);
-}
-
-/* Efek hover halus pada gambar & bingkai kartu */
-.project-card:hover .project-thumb {
-border-color: var(--accent-color);
 }
 
 .project-card:hover .project-thumb img {
@@ -284,100 +317,72 @@ display: flex;
 align-items: baseline;
 justify-content: space-between;
 gap: 1rem;
-margin-top: 0.9rem;
-padding-bottom: 0.85rem;
-border-bottom: 1px solid var(--border-subtle);
-transition: border-color 0.3s ease;
-}
-
-.project-card:hover .project-meta {
-border-bottom-color: var(--accent-color);
 }
 
 .project-title {
-font-family: var(--font-sans);
-font-size: clamp(1rem, 1.3vw, 1.15rem);
+font-size: 1.05rem;
 font-weight: 600;
 letter-spacing: -0.01em;
-color: var(--text-primary);
 }
 
 .project-info {
 display: flex;
 align-items: center;
-gap: 0.75rem;
-flex-shrink: 0;
+gap: 0.65rem;
 font-family: var(--font-mono);
-font-size: 0.8rem;
-}
-
-.project-tag {
-color: var(--accent-color);
-font-weight: 500;
-}
-
-.project-year {
+font-size: 0.78rem;
 color: var(--text-muted);
+white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
-6. BAGIAN ABOUT RINGKAS
+7. ABOUT SECTION, FOOTER & SCROLL REVEAL
 -------------------------------------------------------------------------- */
 .about-section {
+padding: clamp(3.5rem, 7vw, 5.5rem) 0;
 border-top: 1px solid var(--border-subtle);
-padding-block: clamp(4rem, 8vw, 6.5rem);
 }
 
 .about-grid {
 display: grid;
-grid-template-columns: 220px minmax(0, 1fr);
+grid-template-columns: 1fr 2fr;
 gap: clamp(1.5rem, 4vw, 3rem);
-align-items: start;
 }
 
-.about-label span {
+.about-label {
 font-family: var(--font-mono);
-font-size: 0.85rem;
-font-weight: 500;
-letter-spacing: 0.08em;
-color: var(--accent-color);
+font-size: 0.82rem;
+letter-spacing: 0.06em;
+color: var(--text-muted);
 }
 
 .about-content p {
-max-width: 60ch;
-font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 line-height: 1.6;
-color: var(--text-primary);
+max-width: 56ch;
+margin-bottom: 1.5rem;
 }
 
 .capabilities-list {
-list-style: none;
-margin-top: 2rem;
-max-width: 60ch;
-border-top: 1px solid var(--border-subtle);
-}
-
-.capabilities-list li {
-font-family: var(--font-mono);
-font-size: 0.875rem;
-padding-block: 0.85rem;
-border-bottom: 1px solid var(--border-subtle);
 display: flex;
-align-items: center;
-justify-content: space-between;
+flex-direction: column;
+gap: 0.55rem;
+font-family: var(--font-mono);
+font-size: 0.85rem;
+color: var(--text-muted);
 }
 
-.capabilities-list li::after {
-content: '→';
+.capabilities-list li::before {
+content: "— ";
 color: var(--accent-color);
 }
 
-/* --------------------------------------------------------------------------
-7. FOOTER MINIMALIS
--------------------------------------------------------------------------- */
 .site-footer {
+padding: 2rem 0 2.5rem;
 border-top: 1px solid var(--border-subtle);
-padding-block: 2rem;
+font-family: var(--font-mono);
+font-size: 0.82rem;
+color: var(--text-muted);
 }
 
 .footer-inner {
@@ -385,33 +390,35 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 1rem;
-font-family: var(--font-mono);
-font-size: 0.825rem;
-}
-
-.copyright {
-color: var(--text-muted);
 }
 
 .social-links {
 display: flex;
 align-items: center;
-gap: 1.5rem;
-}
-
-.social-links a {
-color: var(--text-primary);
-transition: color 0.2s ease;
+gap: 1.25rem;
 }
 
 .social-links a:hover {
-color: var(--accent-color);
+color: var(--text-primary);
 text-decoration: underline;
 text-underline-offset: 4px;
 }
 
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(18px);
+transition:
+opacity 0.65s var(--ease-editorial),
+transform 0.65s var(--ease-editorial);
+}
+
+.reveal-on-scroll.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+
 /* --------------------------------------------------------------------------
-8. MODAL POP-UP DETAIL KARYA
+8. MODAL POP-UP DETAIL KARYA (SMOOTH TRANSITION)
 -------------------------------------------------------------------------- */
 .modal-overlay {
 position: fixed;
@@ -421,54 +428,64 @@ display: flex;
 align-items: center;
 justify-content: center;
 padding: clamp(1rem, 3vw, 2rem);
-background-color: rgba(14, 67, 37, 0.75);
-backdrop-filter: blur(6px);
--webkit-backdrop-filter: blur(6px);
+background-color: rgba(14, 67, 37, 0.52);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
 opacity: 0;
 visibility: hidden;
 pointer-events: none;
 transition:
-opacity 0.3s var(--ease-editorial),
-visibility 0.3s var(--ease-editorial);
+opacity 0.42s var(--ease-editorial),
+visibility 0s linear 0.42s;
 }
 
-/* State aktif modal saat diklik (diatur lewat script.js) */
 .modal-overlay.is-open {
 opacity: 1;
 visibility: visible;
 pointer-events: auto;
+transition:
+opacity 0.46s var(--ease-editorial),
+visibility 0s linear 0s;
 }
 
 .modal-dialog {
 position: relative;
 width: 100%;
-max-width: 880px;
+max-width: 920px;
 max-height: 90vh;
 overflow-y: auto;
 background-color: var(--bg-primary);
 color: var(--text-primary);
 border: 1px solid var(--accent-color);
-border-radius: 8px;
+border-radius: 12px;
 padding: clamp(1.25rem, 3vw, 2rem);
-transform: translateY(16px) scale(0.98);
-transition: transform 0.35s var(--ease-editorial);
+box-shadow: 0 24px 60px rgba(14, 67, 37, 0.25);
+opacity: 0;
+transform: translate3d(0, 26px, 0) scale(0.965);
+will-change: transform, opacity;
+transition:
+transform 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+opacity 0.28s ease;
 }
 
 .modal-overlay.is-open .modal-dialog {
-transform: translateY(0) scale(1);
+opacity: 1;
+transform: translate3d(0, 0, 0) scale(1);
+transition:
+transform 0.54s var(--ease-editorial),
+opacity 0.4s ease;
 }
 
 .modal-close {
 display: inline-flex;
 align-items: center;
 margin-left: auto;
-margin-bottom: 1.25rem;
+margin-bottom: 1rem;
 font-family: var(--font-mono);
 font-size: 0.8rem;
-font-weight: 500;
-padding: 0.45rem 0.85rem;
-border-radius: 5px;
-border: 1px solid var(--accent-color);
+padding: 0.4rem 0.75rem;
+border-radius: 6px;
+border: 1px solid var(--border-strong);
 transition:
 background-color 0.2s ease,
 color 0.2s ease;
@@ -477,99 +494,131 @@ color 0.2s ease;
 .modal-close:hover {
 background-color: var(--text-primary);
 color: var(--bg-primary);
-border-color: var(--text-primary);
 }
 
-/* Tata letak tombol close rata kanan di atas gambar modal */
-.modal-dialog {
-display: flex;
-flex-direction: column;
+.modal-body {
+display: grid;
+grid-template-columns: 1.35fr 1fr;
+gap: clamp(1.25rem, 3vw, 2.25rem);
+align-items: start;
 }
 
 .modal-image-wrap {
-width: 100%;
-border-radius: 6px;
+border-radius: 8px;
 overflow: hidden;
-background-color: var(--bg-surface);
 border: 1px solid var(--border-subtle);
+background-color: var(--bg-surface);
 }
 
 .modal-image-wrap img {
 width: 100%;
-max-height: 58vh;
+height: auto;
 object-fit: cover;
+transform: scale(1.045);
+transition: transform 0.65s var(--ease-editorial);
+}
+
+.modal-overlay.is-open .modal-image-wrap img {
+transform: scale(1);
 }
 
 .modal-details {
-margin-top: 1.5rem;
+opacity: 0;
+transform: translate3d(0, 14px, 0);
+transition:
+opacity 0.32s ease,
+transform 0.32s ease;
+}
+
+.modal-overlay.is-open .modal-details {
+opacity: 1;
+transform: translate3d(0, 0, 0);
+transition:
+opacity 0.48s var(--ease-editorial) 0.08s,
+transform 0.48s var(--ease-editorial) 0.08s;
 }
 
 .modal-meta-top {
 display: flex;
 align-items: center;
-gap: 1rem;
+gap: 0.75rem;
 font-family: var(--font-mono);
-font-size: 0.85rem;
-margin-bottom: 0.5rem;
+font-size: 0.82rem;
+margin-bottom: 0.65rem;
 }
 
 .modal-title {
-font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+font-size: clamp(1.35rem, 2.2vw, 1.75rem);
 font-weight: 700;
+line-height: 1.25;
 letter-spacing: -0.02em;
-margin-bottom: 0.75rem;
+margin-bottom: 1rem;
 }
 
 .modal-description {
-font-size: 1rem;
+font-size: 0.98rem;
 line-height: 1.65;
-color: var(--text-primary);
-max-width: 65ch;
+color: var(--text-muted);
+margin-bottom: 1.5rem;
 }
 
 .modal-tools {
-margin-top: 1.25rem;
+font-family: var(--font-mono);
+font-size: 0.82rem;
 padding-top: 1rem;
 border-top: 1px solid var(--border-subtle);
-font-family: var(--font-mono);
-font-size: 0.825rem;
-color: var(--text-muted);
-}
-
-.modal-tools strong {
-color: var(--text-primary);
-font-weight: 500;
 }
 
 /* --------------------------------------------------------------------------
-9. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+9. RESPONSIVE (TABLET & MOBILE) & ACCESSIBILITY
 -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-/* Grid karya menjadi 1 kolom penuh di layar kecil */
 .project-grid {
 grid-template-columns: 1fr;
-row-gap: 2.5rem;
 }
 
-/* Bagian About menumpuk vertikal */
 .about-grid {
 grid-template-columns: 1fr;
-gap: 1rem;
 }
 
-.project-meta {
-flex-direction: column;
-gap: 0.35rem;
+.modal-body {
+grid-template-columns: 1fr;
+}
+
+.custom-cursor {
+display: none;
 }
 }
 
 @media (max-width: 480px) {
-.header-inner {
-height: 4rem;
+.project-meta {
+flex-direction: column;
+gap: 0.25rem;
 }
 
 .footer-inner {
 flex-direction: column;
 align-items: flex-start;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+
+.project-card {
+animation: none;
+}
+
+.reveal-mask-inner,
+.reveal-on-scroll,
+.modal-overlay,
+.modal-dialog,
+.modal-image-wrap img,
+.modal-details {
+opacity: 1 !important;
+transform: none !important;
+transition: none !important;
 }
 }
